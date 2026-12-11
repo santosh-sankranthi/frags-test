@@ -16,6 +16,7 @@ type S = {
   openWorkflow: (id: string) => Promise<void>;
   setWorkflow: (w: WorkflowDto) => void;
   removeWorkflow: () => Promise<void>;
+  closeWorkflow: () => void;
   setParam: (k: string, v: string) => void;
   setFile: (name: string, b64: string) => void;
   run: () => Promise<void>;
@@ -72,6 +73,8 @@ export const useStore = create<S>((set, get) => {
     },
     openWorkflow: async (id) => { try { get().setWorkflow(await api.getWorkflow(id)); } catch (e) { set({ error: (e as Error).message }); } },
     removeWorkflow: async () => { const w = get().workflow; if (!w) return; await api.deleteWorkflow(w.id); set({ workflow: null, graph: null, runs: [], ...blank }); get().refresh(); },
+    // back to the list of saved workflows (a run in progress keeps going on the gateway and shows in its history)
+    closeWorkflow: () => { set({ workflow: null, graph: null, runs: [], viewing: null, ...blank }); get().refresh(); },
     setParam: (k, v) => set(s => ({ params: { ...s.params, [k]: v } })),
     setFile: (name, b64) => set(s => ({ files: { ...s.files, [name]: b64 } })),
     run: async () => {
