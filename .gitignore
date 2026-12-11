@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+data
+bin
+backup-*/
+*.tar.gz
+*.tgz
+*.db
+*.db-*
+.env
+.env.*
+*.log
+*.tsbuildinfo
+.DS_Store

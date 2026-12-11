@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+:root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --ink:#e6e8ee; --mute:#8b93a5; --accent:#5b8cff; --good:#34c38f; --bad:#f1556c; --warn:#f5a524; }
+html,body { background:var(--bg); color:var(--ink); height:100%; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; }
+.btn { border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:13px; background:var(--panel); cursor:pointer; }
+.btn:hover { border-color:var(--mute); }
+.btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+.input { width:100%; border:1px solid var(--line); background:var(--bg); border-radius:6px; padding:6px 8px; font-size:13px; color:var(--ink); }
+.react-flow { --xy-background-color:var(--bg); --xy-node-border-radius:10px; }
+.react-flow__attribution { display:none; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(91,140,255,.5)} 50%{box-shadow:0 0 0 6px rgba(91,140,255,0)} }
+.pulse { animation:pulse 1.4s infinite; }
